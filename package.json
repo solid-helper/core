@@ -1,0 +1,35 @@
+{
+  "name": "@solid-helper/core",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Pure helpers for Solid pods — profile, type index, ACL templates and mutators",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./profile": "./src/profile.js",
+    "./type-index": "./src/type-index.js",
+    "./acl": "./src/acl.js",
+    "./discover": "./src/discover.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solid-helper/core.git"
+  },
+  "keywords": [
+    "solid",
+    "webid",
+    "typeindex",
+    "acl",
+    "wac",
+    "pod"
+  ],
+  "author": "Melvin Carvalho",
+  "license": "AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/solid-helper/core/issues"
+  },
+  "homepage": "https://solid-helper.github.io/core/"
+}
