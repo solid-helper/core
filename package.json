@@ -1,6 +1,6 @@
 {
   "name": "@solid-helper/core",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "description": "Pure helpers for Solid pods — profile, type index, ACL templates and mutators",
   "main": "src/index.js",

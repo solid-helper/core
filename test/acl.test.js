@@ -41,10 +41,27 @@ describe('generateOwnerAcl', () => {
 });
 
 describe('generatePrivateAcl', () => {
-  it('owner-only (no #public entry)', () => {
+  it('flat single subject — no @graph', () => {
     const acl = generatePrivateAcl(URL, WEBID);
-    assert.strictEqual(acl['@graph'].length, 1);
-    assert.strictEqual(acl['@graph'][0]['@id'], '#owner');
+    assert.strictEqual(acl['@graph'], undefined);
+    assert.strictEqual(acl['@id'], '#owner');
+    assert.strictEqual(acl['@type'], 'acl:Authorization');
+  });
+
+  it('owner has Read/Write/Control', () => {
+    const acl = generatePrivateAcl(URL, WEBID);
+    const modeIds = acl['acl:mode'].map(m => m['@id']);
+    assert.deepStrictEqual(modeIds, ['acl:Read', 'acl:Write', 'acl:Control']);
+  });
+
+  it('container: includes acl:default', () => {
+    const acl = generatePrivateAcl(URL, WEBID, true);
+    assert.strictEqual(acl['acl:default']['@id'], URL);
+  });
+
+  it('non-container: no acl:default', () => {
+    const acl = generatePrivateAcl(URL, WEBID, false);
+    assert.strictEqual(acl['acl:default'], undefined);
   });
 });
 

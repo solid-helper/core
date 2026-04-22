@@ -42,6 +42,7 @@ export function generateOwnerAcl(resourceUrl, ownerWebId, isContainer = false) {
 
 /**
  * Owner-only (no public). For containers, `acl:default` propagates.
+ * Single-subject — no @graph wrapper needed.
  * @param {string} resourceUrl
  * @param {string} ownerWebId
  * @param {boolean} [isContainer=true]
@@ -49,6 +50,7 @@ export function generateOwnerAcl(resourceUrl, ownerWebId, isContainer = false) {
  */
 export function generatePrivateAcl(resourceUrl, ownerWebId, isContainer = true) {
   const auth = {
+    '@context': { acl: ACL, foaf: FOAF },
     '@id': '#owner',
     '@type': 'acl:Authorization',
     'acl:agent': { '@id': ownerWebId },
@@ -56,7 +58,7 @@ export function generatePrivateAcl(resourceUrl, ownerWebId, isContainer = true) 
     'acl:mode': modes('Read', 'Write', 'Control')
   };
   if (isContainer) auth['acl:default'] = { '@id': resourceUrl };
-  return { '@context': { acl: ACL, foaf: FOAF }, '@graph': [auth] };
+  return auth;
 }
 
 /**
